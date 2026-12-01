@@ -1,0 +1,199 @@
+/* ============================================================
+   rime — design tokens
+   All sizes are DESIGN pixels. Use calc(N * var(--u)).
+   Borders (1px) and blur radii are CSS pixels, NOT design px.
+   ============================================================ */
+
+:root {
+  /* ---------- scale ---------- */
+  /* Desktop (width >= 1024px), designed at 1440 x 900 */
+  --u: min(100vw / 1440, 100svh / 760);
+
+  /* ---------- colors ---------- */
+  --bg-0: #eef5fa; /* gradient centre (bottom middle) */
+  --bg-1: #c6d6e4; /* gradient stop */
+  --bg-2: #93abc2; /* gradient stop */
+  --bg-3: #67839f; /* gradient stop */
+  --bg-4: #48647f; /* gradient edge (top corners), page background */
+
+  --text: #ffffff; /* all text, arrow circle */
+  --cta: #0f1f31; /* CTA background */
+  --cta-text: #eaf4fc; /* CTA text */
+  --on-text: #0f1f31; /* arrow glyph */
+
+  --glass-fill: rgba(255, 255, 255, 0.06); /* nav pill + menu fill (desktop) */
+  --glass-fill-strong: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ); /* menu mobile fill, menu hover */
+  --glass-edge: rgba(255, 255, 255, 0.75); /* pill border gradient bright end */
+  --glass-edge-soft: rgba(
+    255,
+    255,
+    255,
+    0.12
+  ); /* pill border gradient soft middle */
+  --cursor: rgba(255, 255, 255, 0.5); /* cursor disc */
+
+  /* ---------- background gradient ---------- */
+  /* Desktop */
+  --bg-gradient: radial-gradient(
+    ellipse 100% 100% at 50% 100%,
+    var(--bg-0) 0%,
+    var(--bg-1) 27.5%,
+    var(--bg-2) 55%,
+    var(--bg-3) 77.5%,
+    var(--bg-4) 100%
+  );
+
+  /* ---------- typography ---------- */
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  /* Display serif — "Kept cold," */
+  --display-serif-size: calc(184 * var(--u));
+  --display-serif-weight: 400;
+  --display-serif-tracking: -0.06em;
+  --display-serif-leading: 1;
+
+  /* Display sans — "kept whole." + counter */
+  --display-sans-size: calc(170 * var(--u));
+  --display-sans-weight: 400;
+  --display-sans-tracking: -0.06em;
+  --display-sans-leading: 1;
+
+  /* Body */
+  --body-size: calc(20 * var(--u));
+  --body-weight: 500;
+  --body-tracking: -0.02em;
+  --body-leading: calc(22 * var(--u));
+
+  /* Small (bottom bar) */
+  --small-size: calc(18 * var(--u));
+  --small-weight: 400;
+  --small-tracking: -0.03em;
+  --small-leading: 1;
+
+  /* Nav links, menu */
+  --nav-size: calc(14 * var(--u));
+  --nav-weight: 500;
+  --nav-tracking: -0.02em;
+  --nav-leading: 1;
+
+  /* Brand name (nav) */
+  --brand-size: calc(27 * var(--u));
+  --brand-weight: 500;
+  --brand-tracking: -0.05em;
+  --brand-leading: 1;
+
+  /* Button */
+  --button-size: calc(18 * var(--u));
+  --button-weight: 400;
+  --button-tracking: -0.04em;
+  --button-leading: 1;
+
+  /* ---------- spacing and shape ---------- */
+  --page-edge: calc(28 * var(--u));
+
+  /* Right column (desktop) */
+  --lead-width: calc(319 * var(--u));
+  --lead-right: calc(34 * var(--u));
+  --action-width: calc(325 * var(--u));
+  --action-right: calc(28 * var(--u));
+
+  /* Radii */
+  --pill-radius: 99px; /* literal, fully round */
+  --nav-height: calc(50 * var(--u));
+  --cursor-size: calc(40 * var(--u));
+
+  /* Bottom bar */
+  --arrow-circle: calc(33 * var(--u));
+  --arrow-glyph: calc(18 * var(--u));
+  --bottom-bar-gap: calc(12 * var(--u));
+
+  /* ---------- section anchors ---------- */
+  /* Navigation */
+  --nav-top: calc(28 * var(--u));
+  /* Headline */
+  --headline-top: calc(114.5 * var(--u));
+  --headline-gap: calc(8 * var(--u));
+  /* Lead */
+  --lead-top: calc(162 * var(--u));
+  /* Action block */
+  --action-bottom: calc(89 * var(--u));
+  --action-gap: calc(28 * var(--u));
+  --cta-width: calc(207 * var(--u));
+  --cta-height: calc(61 * var(--u));
+  /* Bottom bar */
+  --bottom-bar-bottom: calc(28 * var(--u));
+  /* Counter */
+  --counter-right: calc(40 * var(--u));
+  --counter-bottom: calc(38 * var(--u));
+
+  /* ---------- log ---------- */
+  --log-width-desktop: max(calc(1482 * var(--u)), 102.92vw);
+  --log-aspect: 2752 / 1536;
+  --log-center-y: calc(50% + 92.5 * var(--u));
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-duration: 200ms;
+}
+
+/* ------------------------------------------------------------
+   Mobile (width < 1024px), designed at 415 x 900
+   ------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  :root {
+    --u: min(100vw / 415, 100svh / 760);
+
+    /* Mobile background gradient */
+    --bg-gradient: radial-gradient(
+      ellipse 263% 100% at 50% 100%,
+      var(--bg-0) 0%,
+      var(--bg-1) 15.9%,
+      var(--bg-2) 31.8%,
+      var(--bg-3) 58.4%,
+      var(--bg-4) 85%
+    );
+
+    /* Type overrides */
+    --display-serif-size: calc(79.3 * var(--u));
+    --display-sans-size: calc(73.2 * var(--u));
+    --body-size: calc(16 * var(--u));
+    --body-leading: calc(20 * var(--u));
+    --small-size: calc(16 * var(--u));
+    --nav-size: calc(16 * var(--u));
+    /* brand stays 27, button stays 18 */
+
+    /* Spacing overrides */
+    --page-edge: calc(20 * var(--u));
+
+    /* Nav */
+    --nav-top: calc(47 * var(--u));
+    --nav-height: calc(43 * var(--u));
+
+    /* Headline / lead stack */
+    --headline-top: calc(126.7 * var(--u));
+    --headline-gap: calc(8 * var(--u));
+    --stack-gap: calc(28 * var(--u));
+
+    /* Action */
+    --action-bottom: calc(98 * var(--u));
+    --cta-height: calc(61 * var(--u));
+
+    /* Bottom bar */
+    --bottom-bar-bottom: calc(20 * var(--u));
+
+    /* Counter */
+    --counter-right: calc(20 * var(--u));
+    --counter-bottom: calc(24 * var(--u));
+
+    /* Log (mobile) */
+    --log-width-mobile: max(calc(826 * var(--u)), 110vw);
+    --log-aspect-mobile: 826 / 345;
+    --log-center-y: calc(50% + 31.5 * var(--u));
+  }
+}
