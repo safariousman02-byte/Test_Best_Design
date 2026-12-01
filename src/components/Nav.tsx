@@ -3,7 +3,7 @@ import styles from "./Nav.module.css";
 
 export default function Nav() {
   return (
-    <nav className={styles.nav}>
+    <nav className={`${styles.nav} nav-target`}>
       <a href="#" className={styles.brand}>
         {content.brand}
       </a>

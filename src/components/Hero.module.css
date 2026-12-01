@@ -7,7 +7,32 @@
   color: var(--text);
 }
 
-/* ---------- Top Section (Headline + Lead) ---------- */
+/* ---------- Preloader Counter ---------- */
+.counter {
+  position: absolute;
+  right: var(--counter-right);
+  bottom: var(--counter-bottom);
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--display-sans-size);
+  font-weight: var(--display-sans-weight);
+  letter-spacing: var(--display-sans-tracking);
+  line-height: var(--display-sans-leading);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-box: trim-both cap alphabetic;
+  margin: -0.14em 0;
+  z-index: 100;
+}
+
+.percent {
+  font-size: 0.25em;
+  margin-left: 0.04em;
+  letter-spacing: normal;
+}
+
+/* ---------- Top Section ---------- */
 .topSection {
   position: absolute;
   top: var(--headline-top);
@@ -16,7 +41,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  opacity: 1; /* Temporarily 1 for static view */
+  z-index: 2;
+  opacity: 1; /* Hidden until GSAP */
 }
 
 .headline {
@@ -58,7 +84,7 @@
   font-weight: var(--body-weight);
   letter-spacing: var(--body-tracking);
   line-height: var(--body-leading);
-  opacity: 1;
+  opacity: 0; /* Hidden until GSAP */
 }
 
 /* ---------- Action Block ---------- */
@@ -71,7 +97,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--action-gap);
-  opacity: 1;
+  z-index: 2;
 }
 
 .actionText {
@@ -80,6 +106,7 @@
   font-weight: var(--body-weight);
   letter-spacing: var(--body-tracking);
   line-height: var(--body-leading);
+  opacity: 0; /* Hidden until GSAP */
 }
 
 .cta {
@@ -97,6 +124,7 @@
   letter-spacing: var(--button-tracking);
   line-height: var(--button-leading);
   transition: transform var(--hover-duration) var(--ease-out);
+  opacity: 0; /* Hidden until GSAP */
 }
 
 .cta:hover {
@@ -117,7 +145,8 @@
   font-weight: var(--small-weight);
   letter-spacing: var(--small-tracking);
   line-height: var(--small-leading);
-  opacity: 1;
+  z-index: 2;
+  opacity: 0; /* Hidden until GSAP */
 }
 
 .scrollIndicator {

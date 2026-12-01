@@ -5,13 +5,16 @@ import { loadImages } from "../lib/loadImage";
 const BARE_URL = "https://assets.uberdesigner.ai/easylog-rime/log-bare.webp";
 const REVEAL_URL =
   "https://assets.uberdesigner.ai/easylog-rime/log-reveal.webp";
-
 const FADE_TIME = 1.1;
 const STEP_RATIO = 0.12;
 
 type Stamp = { x: number; y: number; strength: number; born: number };
 
-export default function LogCanvas() {
+export default function LogCanvas({
+  zoomState,
+}: {
+  zoomState: React.MutableRefObject<{ zoom: number; pixel: number }>;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const clipBoxRef = useRef<HTMLDivElement>(null);
   const imageBoxRef = useRef<HTMLDivElement>(null);
@@ -22,7 +25,6 @@ export default function LogCanvas() {
     reveal: ImageBitmap;
   } | null>(null);
 
-  // 1. Load images
   useEffect(() => {
     let active = true;
     loadImages([BARE_URL, REVEAL_URL])
@@ -36,7 +38,6 @@ export default function LogCanvas() {
     };
   }, []);
 
-  // 2. Setup Canvas and Mask Logic
   useEffect(() => {
     const canvas = canvasRef.current;
     const clipBox = clipBoxRef.current;
@@ -50,15 +51,12 @@ export default function LogCanvas() {
     if (!ctx || !layerCtx || !maskCtx) return;
 
     const dpr = Math.min(window.devicePixelRatio, 2);
-
-    // Mask canvas at half resolution
     const maskCanvas = maskCtx.canvas;
     const layerCanvas = layerCtx.canvas;
 
     let brush: HTMLCanvasElement;
     let stamps: Stamp[] = [];
     let isTouch = window.matchMedia("(hover: none)").matches;
-
     let lastX = 0,
       lastY = 0;
     let travel = 0;
@@ -66,16 +64,15 @@ export default function LogCanvas() {
     let lastMoveTime = 0;
     let lastRestStampTime = 0;
     let rafId: number;
-
     let heroW = 0,
       heroH = 0,
       x0 = 0,
       y0 = 0,
       w = 0,
       h = 0;
-    let unit = 1;
-    let radius = 240;
-    let r = 120;
+    let unit = 1,
+      radius = 240,
+      r = 120;
 
     const initDimensions = () => {
       const heroRect = canvas.parentElement!.getBoundingClientRect();
@@ -104,10 +101,8 @@ export default function LogCanvas() {
       unit = probe.getBoundingClientRect().width / 100;
       radius = 240 * unit;
       r = Math.round(radius * 0.5);
-
       isTouch = window.matchMedia("(hover: none)").matches;
 
-      // Build brush sprite
       brush = document.createElement("canvas");
       brush.width = r * 2;
       brush.height = r * 2;
@@ -119,7 +114,6 @@ export default function LogCanvas() {
       bCtx.fillStyle = grad;
       bCtx.fillRect(0, 0, r * 2, r * 2);
 
-      // Keep clip box reference for mobile logic
       canvas.dataset.clipX = (clipRect.left - heroRect.left).toString();
       canvas.dataset.clipY = (clipRect.top - heroRect.top).toString();
       canvas.dataset.clipW = clipRect.width.toString();
@@ -130,7 +124,6 @@ export default function LogCanvas() {
       if (heroW === 0 || heroH === 0) return;
       const now = performance.now() / 1000;
 
-      // Handle resting cursor
       if (isInside && !isTouch && now - lastMoveTime > 0.05) {
         if (now - lastRestStampTime > 0.05) {
           stamps.push({ x: lastX, y: lastY, strength: 0.25, born: now });
@@ -138,9 +131,7 @@ export default function LogCanvas() {
         }
       }
 
-      // 1. Draw Mask
       maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-
       if (!isTouch) {
         stamps = stamps.filter((s) => {
           const alpha = s.strength * Math.exp(-(now - s.born) / FADE_TIME);
@@ -152,26 +143,21 @@ export default function LogCanvas() {
         maskCtx.globalAlpha = 1;
       }
 
-      // 2. Draw Layer
       layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       layerCtx.clearRect(0, 0, heroW, heroH);
 
       if (isTouch) {
-        // Touch devices get full frost
         layerCtx.drawImage(images.reveal, x0, y0, w, h);
       } else {
-        // Desktop gets masked frost
         layerCtx.drawImage(images.reveal, x0, y0, w, h);
         layerCtx.globalCompositeOperation = "destination-in";
         layerCtx.drawImage(maskCanvas, 0, 0, heroW, heroH);
         layerCtx.globalCompositeOperation = "source-over";
       }
 
-      // 3. Compose on Main Canvas
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, heroW, heroH);
 
-      // Mobile clip box
       if (window.innerWidth < 1024) {
         ctx.save();
         const cx = parseFloat(canvas.dataset.clipX || "0");
@@ -183,20 +169,24 @@ export default function LogCanvas() {
         ctx.clip();
       }
 
+      // Apply GSAP zoom
+      const { zoom } = zoomState.current;
+      ctx.translate(heroW / 2, heroH / 2);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-heroW / 2, -heroH / 2);
+
       ctx.drawImage(images.bare, x0, y0, w, h);
 
       if (window.innerWidth < 1024) {
         ctx.restore();
       }
 
-      // Draw the layer (masked frost) over the bare log
-      ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform for layer draw
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(layerCanvas, 0, 0);
 
       rafId = requestAnimationFrame(render);
     };
 
-    // Event Listeners
     const onMove = (e: PointerEvent) => {
       if (isTouch) return;
       isInside = true;
@@ -243,13 +233,10 @@ export default function LogCanvas() {
       }
     };
 
-    // Init
     initDimensions();
     rafId = requestAnimationFrame(render);
 
-    const observer = new ResizeObserver(() => {
-      initDimensions();
-    });
+    const observer = new ResizeObserver(() => initDimensions());
     observer.observe(canvas.parentElement!);
 
     window.addEventListener("pointermove", onMove);
@@ -263,7 +250,7 @@ export default function LogCanvas() {
       window.removeEventListener("pointerenter", onEnter);
       window.removeEventListener("pointerout", onLeave);
     };
-  }, [images]);
+  }, [images, zoomState]);
 
   return (
     <>
