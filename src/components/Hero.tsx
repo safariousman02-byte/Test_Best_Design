@@ -1,5 +1,10 @@
+import Nav from "./Nav";
+import styles from "./Hero.module.css";
+
 export default function Hero() {
   return (
-    <main style={{ height: "100svh", background: "var(--bg-gradient)" }}></main>
+    <main className={styles.hero}>
+      <Nav />
+    </main>
   );
 }

@@ -1,0 +1,112 @@
+.nav {
+  position: absolute;
+  top: var(--nav-top);
+  left: var(--page-edge);
+  right: var(--page-edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+
+  /* Set to 1 so you can see it right now */
+  opacity: 1;
+}
+
+.brand {
+  font-family: var(--font-sans);
+  font-size: var(--brand-size);
+  font-weight: var(--brand-weight);
+  letter-spacing: var(--brand-tracking);
+  line-height: var(--brand-leading);
+  display: flex;
+  align-items: center;
+  height: calc(30 * var(--u));
+  color: var(--text);
+}
+
+.pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(31 * var(--u));
+  height: var(--nav-height);
+  padding: 0 calc(28 * var(--u));
+  border-radius: var(--pill-radius);
+  background: var(--glass-fill);
+  backdrop-filter: blur(12px);
+}
+
+/* The 1px gradient border trick */
+.pill::before,
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    100deg,
+    var(--glass-edge) 0%,
+    var(--glass-edge-soft) 22%,
+    var(--glass-edge-soft) 78%,
+    var(--glass-edge) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.link {
+  font-family: var(--font-sans);
+  font-size: var(--nav-size);
+  font-weight: var(--nav-weight);
+  letter-spacing: var(--nav-tracking);
+  line-height: var(--nav-leading);
+  color: var(--text);
+  transition: opacity var(--hover-duration) var(--ease-out);
+}
+
+.link:hover {
+  opacity: 0.6;
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--nav-height);
+  padding: 0 calc(24 * var(--u));
+  border-radius: var(--pill-radius);
+  background: var(--glass-fill);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-sans);
+  font-size: var(--nav-size);
+  font-weight: var(--nav-weight);
+  letter-spacing: var(--nav-tracking);
+  line-height: var(--nav-leading);
+  color: var(--text);
+  transition: background-color var(--hover-duration) var(--ease-out);
+}
+
+.menu:hover {
+  background: var(--glass-fill-strong);
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .pill {
+    display: none;
+  }
+
+  .menu {
+    height: var(--nav-height);
+    padding: 0 calc(20 * var(--u));
+    background: var(--glass-fill-strong);
+  }
+}

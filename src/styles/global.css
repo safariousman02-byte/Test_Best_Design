@@ -2,8 +2,6 @@
    rime — global reset + base styles
    ============================================================ */
 
-@import "./tokens.css";
-
 /* ---------- reset ---------- */
 *,
 *::before,
