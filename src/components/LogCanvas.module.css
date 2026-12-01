@@ -1,0 +1,56 @@
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* Behind text, above background */
+}
+
+/* Invisible boxes for JS measurement */
+.clipBox,
+.imageBox,
+.unitProbe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.unitProbe {
+  width: calc(100 * var(--u));
+  height: 1px;
+}
+
+/* Desktop */
+.clipBox {
+  inset: 0;
+  /* The spec says: clip box is the whole hero on desktop */
+}
+
+.imageBox {
+  width: var(--log-width-desktop); /* max(1482u, 102.92vw) */
+  aspect-ratio: var(--log-aspect);
+  left: 50%;
+  top: var(--log-center-y);
+  transform: translate(-50%, -50%);
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .clipBox {
+    width: var(--log-width-mobile); /* max(826u, 110vw) */
+    aspect-ratio: var(--log-aspect-mobile);
+    left: 50%;
+    top: var(--log-center-y);
+    transform: translate(-50%, -50%);
+  }
+
+  .imageBox {
+    width: 100%;
+    aspect-ratio: var(--log-aspect);
+    /* Top is 22.9% of clip box height above the top */
+    top: -22.9%;
+    left: 0;
+    transform: none;
+  }
+}

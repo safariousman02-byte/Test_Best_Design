@@ -1,10 +1,12 @@
 import Nav from "./Nav";
 import styles from "./Hero.module.css";
 import { content } from "../content";
+import LogCanvas from "./LogCanvas";
 
 export default function Hero() {
   return (
     <main className={styles.hero}>
+      <LogCanvas />
       <Nav />
 
       {/* Headline and Lead */}
